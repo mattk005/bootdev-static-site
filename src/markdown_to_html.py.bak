@@ -1,0 +1,118 @@
+from HTMLNode import HTMLNode, LeafNode, ParentNode
+from markdown_to_blocks import markdown_to_blocks, block_to_block_type
+from block_types import BlockType
+from split_nodes_delimiter import text_to_text_nodes
+from textnode import TextType, TextNode, text_node_to_html_node
+
+
+def markdown_to_html_node(markdown):
+    blocks = markdown_to_blocks(markdown)
+    block_nodes = []
+
+    def list_helper(trimmed_lines):
+        child_nodes = []
+        for line in trimmed_lines:
+            nodes = text_to_text_nodes(line)
+            another_list = []
+            if len(nodes) == 1:
+                child_nodes.append(LeafNode(child_tag, (nodes[0]).text))
+            else:
+                for node in nodes:
+                    another_list.append(text_node_to_html_node(node))
+                child_nodes.append(
+                    ParentNode(
+                        child_tag,
+                        another_list,
+                    )
+                )
+        return ParentNode(tag, child_nodes)
+
+    def text_to_block_nodes(block):
+        text_nodes = text_to_text_nodes(block)
+        leaf_nodes = [text_node_to_html_node(node) for node in text_nodes]
+        return ParentNode(tag, leaf_nodes)
+
+    for block in blocks:
+        block_type = block_to_block_type(block)
+        child_tag = None
+
+        match block_type:
+            case BlockType.CODE:
+                tag = "pre"
+                child_tag = "code"
+                # i'll probably pull this out later and put it below in an if else statement
+                text = block.split("\n")
+                del text[0]
+                del text[-1]
+                new_block = "\n".join(text)
+                new_block += "\n"
+
+                text_node = TextNode(
+                    new_block,
+                    TextType.CODE,
+                )
+                text = text_node_to_html_node(text_node)
+                child_node = LeafNode(
+                    child_tag,
+                    text_node.text,
+                )
+                parent_node = ParentNode(tag, [child_node])
+                block_nodes.append(parent_node)
+
+            case BlockType.PARAGRAPH:
+                tag = "p"
+                block = block.replace("\n", " ")
+
+                parent_node = text_to_block_nodes(block)
+                block_nodes.append(parent_node)
+
+            case BlockType.QUOTE:
+                tag = "blockquote"
+                lines = block.split("\n")
+                trimmed_lines = []
+                for line in lines:
+                    trimmed_lines.append(line.lstrip("> "))
+                new_block = " ".join(trimmed_lines)
+
+                parent_node = text_to_block_nodes(new_block)
+                block_nodes.append(parent_node)
+
+            case BlockType.HEADING:
+                lines = block.split("\n")
+                new_block = []
+                for line in lines:
+                    hedding_no = 0
+                    for char in line:
+                        if char == "#":
+                            hedding_no += 1
+                        else:
+                            break
+                    tag = f"h{hedding_no}"
+                    line = line.lstrip("# ")
+                    new_block.append(line)
+
+                parent_node = text_to_block_nodes(new_block)
+                block_nodes.append(parent_node)
+
+            case BlockType.UNORDERED_LIST:
+                tag = "ul"
+                child_tag = "li"
+
+                lines = block.split("\n")
+                trimmed_lines = [lines[i].lstrip("- ") for i in range(len(lines))]
+
+                parent_node = list_helper(trimmed_lines)
+                block_nodes.append(parent_node)
+
+            case BlockType.ORDERED_LIST:
+                tag = "ol"
+                child_tag = "li"
+
+                lines = block.split("\n")
+                trimmed_lines = [
+                    lines[i].lstrip(f"{i + 1}. ") for i in range(len(lines))
+                ]
+                parent_node = list_helper(trimmed_lines)
+                block_nodes.append(parent_node)
+
+    return ParentNode("div", block_nodes)
