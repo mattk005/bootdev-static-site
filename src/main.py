@@ -1,9 +1,8 @@
-from textnode import TextNode
+from recursive_copy import copy_static
 
 
 def main():
-    foo = TextNode("This is some anchor text", "link", "https://www.boot.dev")
-    print(foo.text_type)
+    copy_static("static", "public")
 
 
 if __name__ == "__main__":
