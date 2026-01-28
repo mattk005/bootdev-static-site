@@ -1,0 +1,44 @@
+"""
+dap> block_nodes
+[ParentNode(h1, [LeafNode(None, Tolkien Fan Club, None)], None), ParentNode(p, [LeafNode(img, , {'src': '/images/tolkien.png', 'alt': 'JRR Tolkien sitting'})], None), ParentNode(p, [LeafNode(None, Here's the deal, , None), LeafNode(b, I like Tolkien, None), LeafNode(None, ., None)], None), ParentNode(p, [LeafNode(None, > "I am in fact a Hobbit in all but size." > > -- J.R.R. Tolkien, None)], None), ParentNode(h2, [LeafNode(None, Blog posts, None)], None), ParentNode(ul, [ParentNode(li, [LeafNode(a, Why Glorfindel is More Impressive than Le... Lord of the Rings", href)], None)], None), ParentNode(h2, [LeafNode(None, Reasons I like Tolkien, None)], None), ParentNode(ul, [ParentNode(li, [LeafNode(None, You can spend years studying the legen...ew genre of fantasy, None)], None)], None), ParentNode(h2, [LeafNode(None, My favorite characters (in order), None)], None), ParentNode(ol, [ParentNode(li, [LeafNode(None, Gandalf, None)], None), ParentNode(li,...fNode(None, Aragorn, None)], None)], None), ParentNode(p, [LeafNode(None, Here's what , None), LeafNode(code, elflang, None), Lea...e perfect coding language):, None)], None), ParentNode(pre, [LeafNode(code, func main(){\n    fmt.Println("Aiya, Ambar!")\n}\n, None)], None), ParentNode(p, [LeafNode(None, Want to get in touch? , None), LeafNode(a, Contact me here, href), LeafNode(None, ., None)], None), ParentNode(p, [LeafNode(None, This site was generated with a custom-built , None), Le...ev, href), LeafNode(None, ., None)], None)]
+  00: ParentNode(h1, [LeafNode(None, Tolkien Fan Club, None)], None)
+  01: ParentNode(p, [LeafNode(img, , {'src': '/images/tolkien.png', 'alt': 'JRR Tolkien sitting'})], None)
+  02: ParentNode(p, [LeafNode(None, Here's the deal, , None), LeafNode(b, I like Tolkien, None), LeafNode(None, ., None)], None)
+  03: ParentNode(p, [LeafNode(None, > "I am in fact a Hobbit in all but size." > > -- J.R.R. Tolkien, None)], None)
+  04: ParentNode(h2, [LeafNode(None, Blog posts, None)], None)
+  05: ParentNode(ul, [ParentNode(li, [LeafNode(a, Why Glorfindel is More Impressive than Legolas, href)], None), ParentNode(li, [LeafNode(a, Why Tom Bombadil Was a Mistake, href)], None), ParentNode(li, [LeafNode(a, The Unparalleled Majesty of "The Lord of the Rings", href)], None)], None)
+  06: ParentNode(h2, [LeafNode(None, Reasons I like Tolkien, None)], None)
+  07: ParentNode(ul, [ParentNode(li, [LeafNode(None, You can spend years studying the legendarium and still not understand its depths, None)], None), ParentNode(li, [LeafNode(None, It can be enjoyed by children and adults alike, None)], None), ParentNode(li, [LeafNode(None, Disney , None), LeafNode(i, didn't ruin it, None), LeafNode(None,  (okay, but Amazon might have), None)], None), ParentNode(li, [LeafNode(None, It created an entirely new genre of fantasy, None)], None)], None)
+  08: ParentNode(h2, [LeafNode(None, My favorite characters (in order), None)], None)
+  09: ParentNode(ol, [ParentNode(li, [LeafNode(None, Gandalf, None)], None), ParentNode(li, [LeafNode(None, Bilbo, None)], None), ParentNode(li, [LeafNode(None, Sam, None)], None), ParentNode(li, [LeafNode(None, Glorfindel, None)], None), ParentNode(li, [LeafNode(None, Galadriel, None)], None), ParentNode(li, [LeafNode(None, Elrond, None)], None), ParentNode(li, [LeafNode(None, Thorin, None)], None), ParentNode(li, [LeafNode(None, Sauron, None)], None), ParentNode(li, [LeafNode(None, Aragorn, None)], None)], None)
+  10: ParentNode(p, [LeafNode(None, Here's what , None), LeafNode(code, elflang, None), LeafNode(None,  looks like (the perfect coding language):, None)], None)
+  11: ParentNode(pre, [LeafNode(code, func main(){\n    fmt.Println("Aiya, Ambar!")\n}\n, None)], None)
+  12: ParentNode(p, [LeafNode(None, Want to get in touch? , None), LeafNode(a, Contact me here, href), LeafNode(None, ., None)], None)
+  13: ParentNode(p, [LeafNode(None, This site was generated with a custom-built , None), LeafNode(a, static site generator, href), LeafNode(None,  from the course on , None), LeafNode(a, Boot.dev, href), LeafNode(None, ., None)], None)
+  function variables:
+  len(): 14
+  special variables:
+dap>
+"""
+
+"""
+[HTMLNode(h1, None, children: [HTMLNode(None, Tolkien Fan Club, None)], None), HTMLNode(p, None, children: [HTMLNode(img, , {'src': '/images/tolkien.png', 'alt': 'JRR Tolkien sitting'})], None), HTMLNode(p, None, children: [HTMLNode(None, Here's the deal, , None), HTMLNode(b, I l...en, None), HTMLNode(None, ., None)], None), HTMLNode(p, None, children: [HTMLNode(None, > "I am in fact a Hobbit in all but size." > > -- J.R.R. Tolkien, None)], None), HTMLNode(h2, None, children: [HTMLNode(None, Blog posts, None)], None), HTMLNode(ul, None, children: [HTMLNode(li, None, children: [HTMLNode(a, Why Glorfinde... Lord of the Rings", href)], None)], None), HTMLNode(h2, None, children: [HTMLNode(None, Reasons I like Tolkien, None)], None), HTMLNode(ul, None, children: [HTMLNode(li, None, children: [HTMLNode(None, You can sp...ew genre of fantasy, None)], None)], None), HTMLNode(h2, None, children: [HTMLNode(None, My favorite characters (in order), None)], None), HTMLNode(ol, None, children: [HTMLNode(li, None, children: [HTMLNode(None, Gandalf, N...LNode(None, Aragorn, None)], None)], None), HTMLNode(p, None, children: [HTMLNode(None, Here's what , None), HTMLNode(code, elfla...e perfect coding language):, None)], None), HTMLNode(pre, None, children: [HTMLNode(code, func main(){\n    fmt.Println("Aiya, Ambar!")\n}\n, None)], None), HTMLNode(p, None, children: [HTMLNode(None, Want to get in touch? , None), HTMLNode(a...re, href), HTMLNode(None, ., None)], None), HTMLNode(p, None, children: [HTMLNode(None, This site was generated with a custom-bui...ev, href), HTMLNode(None, ., None)], None)]
+  00: HTMLNode(h1, None, children: [HTMLNode(None, Tolkien Fan Club, None)], None)
+  01: HTMLNode(p, None, children: [HTMLNode(img, , {'src': '/images/tolkien.png', 'alt': 'JRR Tolkien sitting'})], None)
+  02: HTMLNode(p, None, children: [HTMLNode(None, Here's the deal, , None), HTMLNode(b, I like Tolkien, None), HTMLNode(None, ., None)], None)
+  03: HTMLNode(p, None, children: [HTMLNode(None, > "I am in fact a Hobbit in all but size." > > -- J.R.R. Tolkien, None)], None)
+  04: HTMLNode(h2, None, children: [HTMLNode(None, Blog posts, None)], None)
+  05: HTMLNode(ul, None, children: [HTMLNode(li, None, children: [HTMLNode(a, Why Glorfindel is More Impressive than Legolas, href)], None), HTMLNode(li, None, children: [HTMLNode(a, Why Tom Bombadil Was a Mistake, href)], None), HTMLNode(li, None, children: [HTMLNode(a, The Unparalleled Majesty of "The Lord of the Rings", href)], None)], None)
+  06: HTMLNode(h2, None, children: [HTMLNode(None, Reasons I like Tolkien, None)], None)
+  07: HTMLNode(ul, None, children: [HTMLNode(li, None, children: [HTMLNode(None, You can spend , None), HTMLNode(b, years, None), HTMLNode(None,  studying the legendarium and still not understand its depths, None)], None), HTMLNode(li, None, children: [HTMLNode(None, It can be enjoyed by children and adults alike, None)], None), HTMLNode(li, None, children: [HTMLNode(None, Disney , None), HTMLNode(i, didn't ruin it, None), HTMLNode(None,  (okay, but Amazon might have), None)], None), HTMLNode(li, None, children: [HTMLNode(None, It created an entirely new genre of fantasy, None)], None)], None)
+  08: HTMLNode(h2, None, children: [HTMLNode(None, My favorite characters (in order), None)], None)
+  09: HTMLNode(ol, None, children: [HTMLNode(li, None, children: [HTMLNode(None, Gandalf, None)], None), HTMLNode(li, None, children: [HTMLNode(None, Bilbo, None)], None), HTMLNode(li, None, children: [HTMLNode(None, Sam, None)], None), HTMLNode(li, None, children: [HTMLNode(None, Glorfindel, None)], None), HTMLNode(li, None, children: [HTMLNode(None, Galadriel, None)], None), HTMLNode(li, None, children: [HTMLNode(None, Elrond, None)], None), HTMLNode(li, None, children: [HTMLNode(None, Thorin, None)], None), HTMLNode(li, None, children: [HTMLNode(None, Sauron, None)], None), HTMLNode(li, None, children: [HTMLNode(None, Aragorn, None)], None)], None)
+  10: HTMLNode(p, None, children: [HTMLNode(None, Here's what , None), HTMLNode(code, elflang, None), HTMLNode(None,  looks like (the perfect coding language):, None)], None)
+  11: HTMLNode(pre, None, children: [HTMLNode(code, func main(){\n    fmt.Println("Aiya, Ambar!")\n}\n, None)], None)
+  12: HTMLNode(p, None, children: [HTMLNode(None, Want to get in touch? , None), HTMLNode(a, Contact me here, href), HTMLNode(None, ., None)], None)
+  13: HTMLNode(p, None, children: [HTMLNode(None, This site was generated with a custom-built , None), HTMLNode(a, static site generator, href), HTMLNode(None,  from the course on , None), HTMLNode(a, Boot.dev, href), HTMLNode(None, ., None)], None)
+  function variables: 
+  len(): 14
+  special variables: 
+dap> 
+"""

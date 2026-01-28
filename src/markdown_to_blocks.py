@@ -37,6 +37,7 @@ def block_to_block_type(block):
             return BlockType.CODE
 
     # I'm not writing this 3 times...
+
     def helper(block, pattern, block_type):
         split_blocks = block.split("\n")
         for b in split_blocks:
@@ -47,8 +48,17 @@ def block_to_block_type(block):
                     return None
         return block_type
 
+    # def helper(block, pattern, block_type):
+    #     split_blocks = block.split("\n")
+    #     for b in split_blocks:
+    #         # We use re.match to ensure it starts at the beginning of the string
+    #         if b and not re.match(pattern, b):
+    #             return None
+    #     return block_type
+
     # quote block
-    quote = helper(block, r"^>\s", BlockType.QUOTE)
+
+    quote = helper(block, r"^>(\s|$)", BlockType.QUOTE)
     if quote:
         return quote
 

@@ -96,7 +96,7 @@ def handle_quote(block):
     return text_block_to_parent_with_children(new_block, tag)
 
 
-def markdown_to_html_node(markdown):
+def markdown_to_html(markdown):
     blocks = markdown_to_blocks(markdown)
     block_nodes = []
     for block in blocks:
@@ -125,7 +125,8 @@ def markdown_to_html_node(markdown):
                 node = handle_ordered_list(block)
                 block_nodes.append(node)
 
-    return ParentNode("div", block_nodes)
+    return ParentNode("div", block_nodes).to_html()
+
 
 #
 # md = """
