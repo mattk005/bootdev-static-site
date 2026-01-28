@@ -27,7 +27,7 @@ def change_extension(path, new_extension="html"):
     return new_path
 
 
-def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path, basepath):
     dir_map = map_dir_practice(dir_path_content)
     for key in dir_map:
         new_destination = os.path.join(dest_dir_path, key)
@@ -37,13 +37,15 @@ def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
         if type(dir_map[key]) is not str:
             # print(f"make dirs{new_destination}")
             # os.mkdirs(new_destination)
-            generate_pages_recursive(source_path, template_path, new_destination)
+            generate_pages_recursive(
+                source_path, template_path, new_destination, basepath
+            )
         else:
             if not os.path.exists(dest_dir_path):
                 # os.makedirs(dest_dir_path, exist_ok=True)
                 print(f"make dirs{dest_dir_path}")
             if os.path.isfile(source_path):
-                generate_page(source_path, template_path, new_destination)
+                generate_page(source_path, template_path, new_destination, basepath)
                 print(f"make file{dest_dir_path}")
 
 
@@ -57,4 +59,6 @@ if __name__ == "__main__":
     dir_path_content = (
         "/home/matt/workspace/github.com/mattk005/bootdev-static-site/content"
     )
-    generate_pages_recursive(dir_path_content, template_path, dest_dir_path)
+    generate_pages_recursive(
+        dir_path_content, template_path, dest_dir_path, basepath="/"
+    )

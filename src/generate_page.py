@@ -9,7 +9,7 @@ def adder(line, thing_to_replace, thing_to_add):
     return "".join(my_list)
 
 
-def generate_page(from_path, template, dest_path):
+def generate_page(from_path, template, dest_path, basepath):
     print(f"Generating page {from_path} to {dest_path} using {template}")
 
     with open(from_path, "r") as f:
@@ -30,6 +30,11 @@ def generate_page(from_path, template, dest_path):
         elif "{{ Content }}" in line:
             new_line = adder(line, "{{ Content }}", html)
             line_list.append(new_line)
+        # i'm probably going to have to run through the whole page each time for href and src
+        elif 'href="/' in line:
+            new_line = adder(line, 'href="/', f'href="{basepath}')
+        elif 'src="/' in line:
+            new_line = adder(line, 'src="/', f'src="{basepath}')
         else:
             line_list.append(line)
     foo = "\n".join(line_list)
@@ -51,4 +56,4 @@ if __name__ == "__main__":
     dest_path = (
         "/home/matt/workspace/github.com/mattk005/bootdev-static-site/public/index.html"
     )
-    generate_page(from_path, template, dest_path)
+    generate_page(from_path, template, dest_path, basepath="/")
